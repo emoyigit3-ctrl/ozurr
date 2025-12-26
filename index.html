@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özür 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f0, #fff);
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.cat {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 10px;
+    background: #ffd1dc;
+    border-radius: 50%;
+    position: relative;
+}
+
+.eye {
+    width: 14px;
+    height: 14px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 45px;
+}
+.eye.left { left: 40px; }
+.eye.right { right: 40px; }
+
+.mouth {
+    width: 30px;
+    height: 15px;
+    border-bottom: 4px solid #333;
+    border-radius: 0 0 50px 50px;
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ear {
+    width: 40px;
+    height: 40px;
+    background: #ffd1dc;
+    position: absolute;
+    top: -15px;
+    border-radius: 10px;
+}
+.ear.left { left: 20px; transform: rotate(-20deg); }
+.ear.right { right: 20px; transform: rotate(20deg); }
+
+h2 {
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#yes {
+    background: #ff5fa2;
+    color: white;
+}
+
+#no {
+    background: #ccc;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 22px;
+    animation: float 3s linear forwards;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+    <source src="dilerimki.mp3" type="audio/mpeg">
+</audio>
+
+<!-- İLK EKRAN -->
+<div class="card" id="screen1">
+    <div class="cat">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+    </div>
+
+    <h2>
+        Beni affeder misin sevgilim? 🥺💗<br>
+        Özür dilerim, bir daha olmaz
+    </h2>
+
+    <div class="buttons">
+        <button id="yes">Evet 💖</button>
+        <button id="no">Hayır 🙈</button>
+    </div>
+</div>
+
+<!-- İKİNCİ EKRAN -->
+<div class="card hidden" id="screen2">
+    <h2>
+        Çok teşekkür ederim sevgilim 💖<br><br>
+        Discord’dan aramanı bekliyorum 🥰
+    </h2>
+</div>
+
+<script>
+let scale = 1;
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const music = document.getElementById("music");
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+
+noBtn.onclick = () => {
+    scale += 0.25;
+    yesBtn.style.transform = `scale(${scale})`;
+};
+
+yesBtn.onclick = () => {
+    music.play();
+
+    screen1.classList.add("hidden");
+    screen2.classList.remove("hidden");
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }, 300);
+};
+</script>
+
+</body>
+</html>
